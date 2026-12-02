@@ -112,7 +112,58 @@
     .ru-hint { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--cyan); }
     .teams-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 
-    /* SLIDE 1: INTRO */
+    /* SLIDE 1: VIDEO LESSONS FIRST */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-items: stretch;
+    }
+    .video-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: 0.2s;
+    }
+    .video-card:hover {
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+    .yt-thumb {
+      background: linear-gradient(135deg, #1e1b4b, #7f1d1d);
+      border-radius: 12px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .yt-play-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 900;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.45);
+    }
+
+    /* SLIDE 2: PLAN */
     .intro-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; margin: auto 0; }
     .hero-h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; line-height: 1.15; }
     .badge-cyan { background: var(--cyan); color: #032229; font-weight: 800; font-size: 12px; padding: 5px 12px; border-radius: 999px; display: inline-block; }
@@ -121,7 +172,7 @@
     .rules-cols li { list-style: none; }
     .rules-cols li::before { content: "✓ "; color: var(--cyan); font-weight: bold; }
 
-    /* SLIDE 2: 3D SCENE */
+    /* SLIDE 3: 3D SCENE */
     .cinema-box {
       background: radial-gradient(circle at 50% 15%, #0e5463 0%, #03181e 85%);
       border: 1.5px solid rgba(24, 224, 247, 0.35); border-radius: 18px; padding: 14px;
@@ -158,7 +209,7 @@
     }
     .subtitle-text { font-size: 14px; font-weight: 700; flex: 1; min-width: 220px; }
 
-    /* SLIDE 3: 3D CLASSROOM POSITION STEPS */
+    /* SLIDE 4: 3D CLASSROOM POSITION STEPS */
     .sim-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; flex: 1; }
     .sim-viewport {
       background: var(--bg-deep); border: 1.5px solid var(--cyan-border); border-radius: 18px;
@@ -210,7 +261,7 @@
     .sim-step-btn.active { border-color: var(--cyan); background: var(--bg-card-hover); }
     .step-chip { min-width: 96px; text-align: center; background: var(--bg-deep); color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 6px; border-radius: 8px; flex-shrink: 0; }
 
-    /* SLIDE 4: TERMS */
+    /* SLIDE 5: TERMS */
     .terms-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; }
     .term-card {
       background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
@@ -220,7 +271,7 @@
     .term-desc { font-size: 13px; line-height: 1.38; margin: 6px 0; }
     .term-life { font-size: 12px; color: var(--yellow); border-top: 1px solid var(--border-subtle); padding-top: 6px; }
 
-    /* SLIDE 5: DISPLAY LAB */
+    /* SLIDE 6: DISPLAY LAB */
     .tri-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; flex: 1; }
     .tri-stage {
       background: #ffffff; color: black; border: 1px solid var(--border-subtle); border-radius: 18px;
@@ -231,7 +282,7 @@
     .layer-btn.active { border-color: #0284c7; background: #e0f2fe; color: #0284c7; }
     .disp-box { background: cyan; color: black; border: 2px solid black; border-radius: 8px; padding: 8px 12px; font-weight: 800; font-size: 13px; }
 
-    /* SLIDE 6: LIVE CODE PLAYGROUND (1: HTML PLAIN -> 2: CSS STYLED) */
+    /* SLIDE 7: LIVE CODE PLAYGROUND */
     .live-wrapper { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; flex: 1; }
     .editor-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .code-pane { background: #03191e; border: 1px solid var(--border-subtle); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; min-height: 210px; }
@@ -244,7 +295,7 @@
     .b-dot { width: 10px; height: 10px; border-radius: 50%; background: #d1d5db; }
     .b-addr { flex: 1; background: #f3f4f6; border-radius: 999px; padding: 4px 10px; font-size: 11px; color: #6b7280; font-family: 'JetBrains Mono', monospace; }
 
-    /* SLIDE 7: GAMES HUB */
+    /* SLIDE 8: GAMES HUB */
     .game-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .game-panel { display: none; flex: 1; flex-direction: column; }
     .game-panel.active { display: flex; }
@@ -281,7 +332,7 @@
     .tf-row.bad { border-color: var(--red); background: rgba(251, 113, 133, 0.12); }
     .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
 
-    /* SLIDE 8: REVIEW CARDS */
+    /* SLIDE 9: REVIEW CARDS */
     .cards-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: 1; }
     .flip-card {
       background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
@@ -293,7 +344,7 @@
     .card-q { font-size: 15px; font-weight: 800; line-height: 1.35; margin: 8px 0; }
     .card-ans { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border-subtle); color: var(--cyan); font-weight: 700; font-size: 13px; }
 
-    /* SLIDE 9: HOMEWORK (DIRECTIONS & RESULT PREVIEW ONLY) */
+    /* SLIDE 10: HOMEWORK */
     .hw-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; flex: 1; }
     .hw-col { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .task-steps { display: flex; flex-direction: column; gap: 12px; margin: 8px 0; }
@@ -327,7 +378,7 @@
     .seg.done { background: var(--cyan); }
 
     @media (max-width: 960px) {
-      .intro-grid, .sim-layout, .tri-layout, .live-wrapper, .hw-grid { grid-template-columns: 1fr; }
+      .videos-grid, .intro-grid, .sim-layout, .tri-layout, .live-wrapper, .hw-grid { grid-template-columns: 1fr; }
       .terms-grid { grid-template-columns: repeat(2, 1fr); }
       .cards-6 { grid-template-columns: repeat(2, 1fr); }
       .drop-slots { grid-template-columns: repeat(3, 1fr); }
@@ -367,7 +418,7 @@
 
     <div class="top-right">
       <button class="circle-btn" onclick="toggleSound()" id="soundBtn" title="Ovoz">🔇</button>
-      <div class="slide-counter"><span id="curNum">01</span>/<span id="totNum">09</span></div>
+      <div class="slide-counter"><span id="curNum">01</span>/<span id="totNum">10</span></div>
       <button class="circle-btn" onclick="toggleTheme()" title="Tungi / Kunduzgi rejim">☾</button>
       <button class="circle-btn" onclick="toggleFullscreen()" title="To'liq ekran">⛶</button>
     </div>
@@ -380,34 +431,84 @@
       <span class="crosshair ch-bl">+</span>
       <span class="crosshair ch-br">+</span>
 
-      <!-- SLIDE 1: INTRO FOR HOME STUDY -->
-      <section class="slide active" data-section="Uyda o‘qish rejasi">
+      <!-- SLIDE 1: VIDEO LESSONS FIRST (START HERE!) -->
+      <section class="slide active" data-section="1-qadam: Video darslar">
+        <div class="teams-header">
+          <div>
+            <div class="tag-label">&lt;1-qadam · video-darslar&gt;</div>
+            <h1 class="slide-title">Avval shu 3 ta video darsni ko‘rib chiqing! 🎥</h1>
+            <p class="slide-sub">Har bir videoni ochib ko‘ring, keyin <b>“Keyingi ›”</b> tugmasini bosib takrorlash va o‘yinlarga o‘ting:</p>
+          </div>
+          <button class="action-btn" onclick="nextSlide()">Keyingi slaydga o‘tish ›</button>
+        </div>
+
+        <div class="videos-grid">
+          <a class="video-card" href="https://youtu.be/M-0OR6E51pM?si=06eZuIsILY0vAPJ_" target="_blank">
+            <div class="yt-thumb">
+              <div class="yt-play-circle">▶</div>
+              <span style="font-size:11px; font-weight:800; color:#ffffff; letter-spacing:1px;">1-VIDEO · DISPLAY</span>
+            </div>
+            <div>
+              <h3 style="font-size:17px; font-weight:800; margin-bottom:4px;">CSS display nima?</h3>
+              <p style="font-size:13px; color:var(--text-muted); line-height:1.4;"><code>block</code>, <code>inline</code> va <code>inline-block</code> qanday ishlashini ko‘rasiz.</p>
+            </div>
+            <span class="badge-cyan" style="text-align:center;">▶ YouTube’da ochish</span>
+          </a>
+
+          <a class="video-card" href="https://youtu.be/2vnZeG8Cwcg?si=tEU5D1-QU1VaxCvd" target="_blank">
+            <div class="yt-thumb" style="background:linear-gradient(135deg, #0f172a, #0369a1);">
+              <div class="yt-play-circle">▶</div>
+              <span style="font-size:11px; font-weight:800; color:#ffffff; letter-spacing:1px;">2-VIDEO · POSITION</span>
+            </div>
+            <div>
+              <h3 style="font-size:17px; font-weight:800; margin-bottom:4px;">CSS position nima?</h3>
+              <p style="font-size:13px; color:var(--text-muted); line-height:1.4;">Elementlarni sahifada kerakli joyga joylashtirish asoslari.</p>
+            </div>
+            <span class="badge-cyan" style="text-align:center;">▶ YouTube’da ochish</span>
+          </a>
+
+          <a class="video-card" href="https://youtu.be/fU44BYrxk98?si=a5c95qoM1nJ3gc5n" target="_blank">
+            <div class="yt-thumb" style="background:linear-gradient(135deg, #064e3b, #0f172a);">
+              <div class="yt-play-circle">▶</div>
+              <span style="font-size:11px; font-weight:800; color:#ffffff; letter-spacing:1px;">3-VIDEO · RELATIVE & FIXED</span>
+            </div>
+            <div>
+              <h3 style="font-size:17px; font-weight:800; margin-bottom:4px;">relative va fixed turlari</h3>
+              <p style="font-size:13px; color:var(--text-muted); line-height:1.4;">Ekranga qotib turadigan menyu va siljitish qoidalari.</p>
+            </div>
+            <span class="badge-cyan" style="text-align:center;">▶ YouTube’da ochish</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: INTRO FOR HOME STUDY -->
+      <section class="slide" data-section="Uyda o‘qish rejasi">
         <div class="intro-grid">
           <div>
             <span class="badge-cyan">12-dars · Uyga material</span>
             <div class="tag-label" style="margin-top:12px;">&lt;mustaqil-ish&gt;</div>
             <h1 class="hero-h1">Display va position — uyda mustahkamlaymiz!</h1>
-            <p class="slide-sub" style="margin-top:8px;">Keyingi darsga tayyor bo‘lish uchun ushbu 9 ta slaydni ketma-ket ko‘rib chiqing va oxiridagi uyga vazifani bajaring.</p>
+            <p class="slide-sub" style="margin-top:8px;">Videolarni ko‘rib bo‘lgan bo‘lsangiz, endi qolgan slaydlarni ketma-ket bajaring va oxiridagi uyga vazifani topshiring.</p>
             <div style="margin-top:18px;">
-              <button class="action-btn" onclick="nextSlide()">🚀 Boshlash (2-slaydga o‘tish)</button>
+              <button class="action-btn" onclick="nextSlide()">🚀 Davom etish (3-slaydga)</button>
             </div>
           </div>
 
           <div class="plan-card">
-            <div style="font-weight:800; font-size:16px; margin-bottom:10px; color:var(--cyan);">📋 Uyda nimalar qilasiz?</div>
+            <div style="font-weight:800; font-size:16px; margin-bottom:10px; color:var(--cyan);">📋 Qolgan qadamlar rejasi:</div>
             <ul class="rules-cols">
-              <li><b>2–3-slayd:</b> 3D sahna orqali <code>fixed</code> menyu va Sinf xonasi misolini takrorlaysiz</li>
-              <li><b>4-slayd:</b> 8 ta yangi terminni hayotiy misoli bilan yodlaysiz</li>
-              <li><b>5–6-slayd:</b> Oddiy HTML va CSS ulangan natija farqini ko‘rasiz</li>
-              <li><b>7-slayd:</b> 3 ta o‘yinni xatosiz yechasiz</li>
-              <li><b>8-slayd:</b> 6 ta nazorat savolini tekshirasiz</li>
-              <li><b>9-slayd:</b> Yo‘nalish va namunaga qarab uyga vazifani bajarasiz</li>
+              <li><b>3–4-slayd:</b> 3D sahna orqali <code>fixed</code> menyu va Sinf xonasi misolini takrorlaysiz</li>
+              <li><b>5-slayd:</b> 8 ta yangi terminni hayotiy misoli bilan yodlaysiz</li>
+              <li><b>6–7-slayd:</b> Oddiy HTML va CSS ulangan natija farqini ko‘rasiz</li>
+              <li><b>8-slayd:</b> 3 ta o‘yinni xatosiz yechasiz</li>
+              <li><b>9-slayd:</b> 6 ta nazorat savolini tekshirasiz</li>
+              <li><b>10-slayd:</b> Yo‘nalish va namunaga qarab uyga vazifani bajarasiz</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 2: 3D SCENE (WORKING SCROLL!) -->
+      <!-- SLIDE 3: 3D SCENE (WORKING SCROLL!) -->
       <section class="slide" data-section="3D Sahna: Header va Stiker">
         <div class="teams-header">
           <div>
@@ -443,7 +544,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 3: 3D CLASSROOM POSITION STEPS -->
+      <!-- SLIDE 4: 3D CLASSROOM POSITION STEPS -->
       <section class="slide" data-section="Sinf xonasi (Position)">
         <div class="teams-header">
           <div>
@@ -509,7 +610,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 4: 8 NEW TERMS -->
+      <!-- SLIDE 5: 8 NEW TERMS -->
       <section class="slide" data-section="Yangi terminlar">
         <div>
           <div class="tag-label">&lt;lugat&gt;</div>
@@ -529,7 +630,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 5: DISPLAY INTERACTIVE LAB -->
+      <!-- SLIDE 6: DISPLAY INTERACTIVE LAB -->
       <section class="slide" data-section="Display sinovi">
         <div>
           <div class="tag-label">&lt;display-laboratoriya&gt;</div>
@@ -565,7 +666,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 6: LIVE CODE PLAYGROUND (1: HTML PLAIN -> 2: CSS STYLED) -->
+      <!-- SLIDE 7: LIVE CODE PLAYGROUND (1: HTML PLAIN -> 2: CSS STYLED) -->
       <section class="slide" data-section="Jonli kod">
         <div class="teams-header">
           <div>
@@ -610,7 +711,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: 3 INTERACTIVE GAMES -->
+      <!-- SLIDE 8: 3 INTERACTIVE GAMES -->
       <section class="slide" data-section="O‘yinlar">
         <div class="teams-header">
           <div>
@@ -660,7 +761,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: 6 REVIEW QUESTIONS -->
+      <!-- SLIDE 9: 6 REVIEW QUESTIONS -->
       <section class="slide" data-section="Nazorat savollari">
         <div class="teams-header">
           <div>
@@ -681,7 +782,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 9: HOMEWORK (DIRECTIONS & RESULT PREVIEW ONLY) -->
+      <!-- SLIDE 10: HOMEWORK (DIRECTIONS & RESULT PREVIEW ONLY) -->
       <section class="slide" data-section="Uyga vazifa">
         <div class="teams-header">
           <div>
@@ -742,7 +843,7 @@
     <div class="nav-left">
       <button class="circle-btn" onclick="prevSlide()">‹</button>
       <div class="progress-wrap">
-        <div class="section-name" id="bottomSectionName">Uyda o‘qish rejasi</div>
+        <div class="section-name" id="bottomSectionName">1-qadam: Video darslar</div>
         <div class="segments" id="segmentsBar"></div>
       </div>
     </div>
@@ -823,7 +924,7 @@
       }
     }, { passive: true });
 
-    // SLIDE 2: WORKING PHONE SCROLL
+    // SLIDE 3: WORKING PHONE SCROLL
     let phoneScrolled = false;
     function scrollDemoPhone() {
       const feed = document.getElementById('homePhoneFeed');
@@ -833,7 +934,7 @@
       btn.textContent = phoneScrolled ? '⬆️ Tepaga qaytarish' : '⬇️ Pastga aylantirish';
     }
 
-    // SLIDE 3: 3D CLASSROOM POSITION STEPS
+    // SLIDE 4: 3D CLASSROOM POSITION STEPS
     const simStates = [
       {
         url: 'position: static;',
@@ -873,7 +974,7 @@
       const iv = setInterval(() => { i++; if (i < 5) setSimStep(i); else clearInterval(iv); }, 1300);
     }
 
-    // SLIDE 5: DISPLAY LAB
+    // SLIDE 6: DISPLAY LAB
     function setDispLab(mode, btn) {
       if (btn) {
         document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
@@ -896,7 +997,7 @@
       }
     }
 
-    // SLIDE 6: LIVE CODE PLAYGROUND (1: PLAIN HTML -> 2: STYLED CSS)
+    // SLIDE 7: LIVE CODE PLAYGROUND (1: PLAIN HTML -> 2: STYLED CSS)
     let pgMode = 'html';
     function switchPgTab(tab) {
       pgMode = tab;
