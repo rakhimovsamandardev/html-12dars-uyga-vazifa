@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Frontend Kids · 12-dars: Uyda o‘qish va Uyga vazifa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #032229;
+      --bg-canvas: #052c35;
+      --bg-card: #083843;
+      --bg-card-hover: #0b4452;
+      --bg-deep: #042128;
+      --cyan: #18e0f7;
+      --cyan-dim: rgba(24, 224, 247, 0.14);
+      --cyan-border: rgba(24, 224, 247, 0.35);
+      --yellow: #facc15;
+      --red: #fb7185;
+      --green: #34d399;
+      --text-main: #ffffff;
+      --text-muted: #93b7bf;
+      --grid-line: rgba(24, 224, 247, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+    }
+
+    body.light-mode {
+      --bg-outer: #e6f2f5;
+      --bg-canvas: #f4fafb;
+      --bg-card: #ffffff;
+      --bg-card-hover: #eef8fa;
+      --bg-deep: #e8f4f7;
+      --cyan: #0284c7;
+      --cyan-dim: rgba(2, 132, 199, 0.12);
+      --cyan-border: rgba(2, 132, 199, 0.35);
+      --text-main: #082f38;
+      --text-muted: #4b6e76;
+      --grid-line: rgba(2, 132, 199, 0.07);
+      --border-subtle: rgba(8, 47, 56, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-outer);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      transition: background 0.25s, color 0.25s;
+      overflow: hidden;
+    }
+
+    code, .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* TOP BAR */
+    .topbar {
+      min-height: 60px; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; border-bottom: 1px solid var(--border-subtle); background: rgba(3, 34, 41, 0.92);
+      backdrop-filter: blur(8px); z-index: 20; flex-shrink: 0;
+    }
+    body.light-mode .topbar { background: rgba(255, 255, 255, 0.94); }
+
+    .top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .circle-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-subtle);
+      background: var(--bg-card); color: var(--text-main); display: grid; place-items: center;
+      cursor: pointer; transition: 0.2s; flex-shrink: 0;
+    }
+    .circle-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .title-wrap { min-width: 0; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.2px; color: var(--cyan); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lesson-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .home-badge {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--cyan-border);
+      background: var(--cyan-dim); color: var(--cyan); font-weight: 800; font-size: 11px; white-space: nowrap;
+    }
+
+    .top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .slide-counter { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--text-muted); padding: 0 4px; white-space: nowrap; }
+    .slide-counter span { color: var(--text-main); }
+
+    /* STAGE */
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 20px; overflow: hidden; min-height: 0; }
+    .blueprint-frame {
+      width: 100%; max-width: 1160px; height: 100%; max-height: 650px;
+      background-color: var(--bg-canvas);
+      background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border: 1px solid var(--cyan-border); border-radius: 24px; position: relative;
+      padding: 24px 32px; display: flex; flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+
+    .crosshair { position: absolute; color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 15px; opacity: 0.55; pointer-events: none; }
+    .ch-tl { top: 10px; left: 14px; } .ch-tr { top: 10px; right: 14px; }
+    .ch-bl { bottom: 10px; left: 14px; } .ch-br { bottom: 10px; right: 14px; }
+
+    .slide { display: none; min-height: 100%; flex-direction: column; justify-content: space-between; gap: 14px; animation: fadeIn 0.25s ease; }
+    .slide.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tag-label { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    h1.slide-title { font-size: clamp(21px, 3vw, 30px); font-weight: 900; line-height: 1.18; margin-bottom: 6px; }
+    p.slide-sub { color: var(--text-muted); font-size: 14px; line-height: 1.45; }
+    .ru-hint { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--cyan); }
+    .teams-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+
+    /* SLIDE 1: INTRO */
+    .intro-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; margin: auto 0; }
+    .hero-h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; line-height: 1.15; }
+    .badge-cyan { background: var(--cyan); color: #032229; font-weight: 800; font-size: 12px; padding: 5px 12px; border-radius: 999px; display: inline-block; }
+    .plan-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .rules-cols { display: grid; grid-template-columns: 1fr; gap: 10px; font-size: 14px; line-height: 1.4; }
+    .rules-cols li { list-style: none; }
+    .rules-cols li::before { content: "✓ "; color: var(--cyan); font-weight: bold; }
+
+    /* SLIDE 2: 3D SCENE */
+    .cinema-box {
+      background: radial-gradient(circle at 50% 15%, #0e5463 0%, #03181e 85%);
+      border: 1.5px solid rgba(24, 224, 247, 0.35); border-radius: 18px; padding: 14px;
+      position: relative; overflow: hidden; flex: 1; display: flex; align-items: center; justify-content: center;
+      perspective: 900px; min-height: 250px;
+    }
+    .phone-3d {
+      width: 280px; height: 290px; background: #ffffff; color: #0f172a;
+      border: 4px solid #0f172a; border-radius: 22px;
+      box-shadow: 12px 16px 0 #021317, 0 20px 36px rgba(0, 0, 0, 0.5);
+      transform: rotateY(-10deg) rotateX(6deg); overflow: hidden;
+      display: flex; flex-direction: column; transition: transform 0.35s ease;
+    }
+    .phone-3d:hover { transform: rotateY(0deg) rotateX(0deg); }
+    .phone-header {
+      background: blue; color: white; padding: 10px 14px; font-weight: 800; font-size: 12px;
+      display: flex; justify-content: space-between; flex-shrink: 0; z-index: 5;
+    }
+    .phone-feed {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 12px;
+      display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;
+    }
+    .feed-card {
+      background: lightblue; color: black; border-radius: 10px; padding: 16px 12px;
+      font-weight: 800; font-size: 13px; position: relative; flex-shrink: 0;
+    }
+    .feed-badge {
+      position: absolute; top: -8px; right: 8px; background: gold; color: black;
+      font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px; border: 1.5px solid black;
+    }
+    .subtitle-bar {
+      background: var(--bg-deep); border: 1px solid var(--cyan-border); border-radius: 14px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .subtitle-text { font-size: 14px; font-weight: 700; flex: 1; min-width: 220px; }
+
+    /* SLIDE 3: 3D CLASSROOM POSITION STEPS */
+    .sim-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; flex: 1; }
+    .sim-viewport {
+      background: var(--bg-deep); border: 1.5px solid var(--cyan-border); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px;
+    }
+    .chrome-bar { background: var(--bg-card); border-radius: 10px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+    .chrome-url { flex: 1; background: var(--bg-deep); padding: 6px 10px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--cyan); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sim-stage-box {
+      flex: 1; margin-top: 12px; border-radius: 14px;
+      background: radial-gradient(circle at 50% 25%, #0e5261 0%, #03191f 90%);
+      border: 1px solid var(--cyan-border); padding: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 800px;
+    }
+    .mini-room {
+      width: 100%; max-width: 360px; height: 185px; background: #072f38; border: 2.5px solid #18e0f7;
+      border-radius: 14px; transform: rotateX(8deg); padding: 12px; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mini-board {
+      width: 74%; height: 44px; margin: 0 auto; background: #064e3b; border: 2.5px solid gold;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 12px; color: white; position: relative;
+    }
+    .mini-sticker {
+      position: absolute; top: -9px; right: -10px; background: gold; color: black;
+      font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 6px; border: 1.5px solid black; display: none;
+    }
+    .mini-desks { display: flex; justify-content: space-around; align-items: center; }
+    .mini-kid {
+      width: 76px; height: 46px; background: #0f172a; border: 2px solid #38bdf8; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; transition: 0.3s;
+    }
+    .mini-kid.shifted { transform: translate(14px, -14px); border-color: gold; background: #1e293b; }
+    .mini-fixed {
+      position: absolute; top: 8px; left: 10px; background: red; color: white;
+      font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px; display: none;
+    }
+    .mini-zstack { position: relative; width: 115px; height: 48px; margin: 0 auto; display: none; }
+    .mini-zbook {
+      position: absolute; width: 88px; height: 36px; border-radius: 7px; border: 2px solid black;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 10px;
+    }
+
+    .sim-steps-list { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+    .sim-step-btn {
+      background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 14px;
+      padding: 10px 12px; display: flex; align-items: center; gap: 10px; text-align: left; color: var(--text-main); cursor: pointer;
+    }
+    .sim-step-btn.active { border-color: var(--cyan); background: var(--bg-card-hover); }
+    .step-chip { min-width: 96px; text-align: center; background: var(--bg-deep); color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 6px; border-radius: 8px; flex-shrink: 0; }
+
+    /* SLIDE 4: TERMS */
+    .terms-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; }
+    .term-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .term-name { color: var(--cyan); font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+    .term-desc { font-size: 13px; line-height: 1.38; margin: 6px 0; }
+    .term-life { font-size: 12px; color: var(--yellow); border-top: 1px solid var(--border-subtle); padding-top: 6px; }
+
+    /* SLIDE 5: DISPLAY LAB */
+    .tri-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; flex: 1; }
+    .tri-stage {
+      background: #ffffff; color: black; border: 1px solid var(--border-subtle); border-radius: 18px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 220px;
+    }
+    .layer-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .layer-btn { padding: 7px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .layer-btn.active { border-color: #0284c7; background: #e0f2fe; color: #0284c7; }
+    .disp-box { background: cyan; color: black; border: 2px solid black; border-radius: 8px; padding: 8px 12px; font-weight: 800; font-size: 13px; }
+
+    /* SLIDE 6: LIVE CODE PLAYGROUND (1: HTML PLAIN -> 2: CSS STYLED) */
+    .live-wrapper { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; flex: 1; }
+    .editor-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .code-pane { background: #03191e; border: 1px solid var(--border-subtle); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; min-height: 210px; }
+    .pane-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: var(--text-muted); gap: 6px; }
+    .ftab { background: #083843; color: #93b7bf; border: 1px solid var(--border-subtle); padding: 5px 11px; border-radius: 7px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .ftab.active { background: var(--cyan); color: #032229; border-color: var(--cyan); }
+    .code-textarea { flex: 1; width: 100%; min-height: 150px; background: transparent; border: none; color: #7dd3fc; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.55; resize: none; outline: none; user-select: text; }
+    .browser-pane { background: #ffffff; color: #111827; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; overflow: hidden; min-height: 200px; }
+    .browser-top { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #e5e7eb; }
+    .b-dot { width: 10px; height: 10px; border-radius: 50%; background: #d1d5db; }
+    .b-addr { flex: 1; background: #f3f4f6; border-radius: 999px; padding: 4px 10px; font-size: 11px; color: #6b7280; font-family: 'JetBrains Mono', monospace; }
+
+    /* SLIDE 7: GAMES HUB */
+    .game-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .game-panel { display: none; flex: 1; flex-direction: column; }
+    .game-panel.active { display: flex; }
+
+    .chips-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+    .drag-chip {
+      background: var(--bg-card); border: 1.5px solid var(--cyan-border); color: var(--text-main);
+      padding: 8px 14px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .drag-chip.selected { border-color: var(--yellow); box-shadow: 0 0 12px rgba(250, 204, 21, 0.35); }
+    .drag-chip.used { opacity: 0.3; pointer-events: none; }
+    .drop-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; flex: 1; }
+    .drop-slot {
+      background: var(--bg-card); border: 1.5px dashed var(--cyan-border); border-radius: 14px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-align: center; cursor: pointer;
+    }
+    .drop-slot.matched { border-style: solid; border-color: var(--green); background: rgba(52, 211, 153, 0.12); }
+
+    .match-arena { display: grid; grid-template-columns: 1fr 36px 1fr; gap: 8px; align-items: center; flex: 1; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-btn {
+      background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 10px;
+      padding: 10px 12px; color: var(--text-main); font-weight: 700; font-size: 13px; text-align: left; cursor: pointer;
+    }
+    .match-btn.active { border-color: var(--cyan); background: var(--cyan-dim); }
+    .match-btn.done { border-color: var(--green); background: rgba(52, 211, 153, 0.15); color: var(--green); pointer-events: none; }
+
+    .tf-list { display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: center; }
+    .tf-row {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px;
+    }
+    .tf-row.ok { border-color: var(--green); background: rgba(52, 211, 153, 0.12); }
+    .tf-row.bad { border-color: var(--red); background: rgba(251, 113, 133, 0.12); }
+    .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* SLIDE 8: REVIEW CARDS */
+    .cards-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: 1; }
+    .flip-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    }
+    .flip-card:hover { border-color: var(--cyan); }
+    .flip-card.revealed { border-color: var(--cyan); background: var(--bg-card-hover); }
+    .card-num { font-size: 24px; font-weight: 900; color: var(--cyan); }
+    .card-q { font-size: 15px; font-weight: 800; line-height: 1.35; margin: 8px 0; }
+    .card-ans { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border-subtle); color: var(--cyan); font-weight: 700; font-size: 13px; }
+
+    /* SLIDE 9: HOMEWORK (DIRECTIONS & RESULT PREVIEW ONLY) */
+    .hw-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; flex: 1; }
+    .hw-col { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .task-steps { display: flex; flex-direction: column; gap: 12px; margin: 8px 0; }
+    .task-step-row { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45; }
+    .num-sq { width: 25px; height: 25px; border-radius: 7px; background: var(--cyan-dim); color: var(--cyan); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+
+    /* BUTTONS */
+    .action-btn {
+      background: var(--cyan); color: #032229; border: none; padding: 9px 16px; border-radius: 999px;
+      font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .ghost-btn {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-subtle);
+      padding: 7px 13px; border-radius: 999px; font-weight: 600; font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+    .ghost-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .tip-box { background: var(--bg-deep); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--text-muted); }
+
+    /* BOTTOM BAR */
+    .bottombar {
+      min-height: 58px; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      border-top: 1px solid var(--border-subtle); background: rgba(3, 34, 41, 0.94); flex-shrink: 0;
+    }
+    body.light-mode .bottombar { background: rgba(255, 255, 255, 0.96); }
+    .nav-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .progress-wrap { flex: 1; max-width: 720px; min-width: 0; }
+    .section-name { font-size: 13px; font-weight: 700; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .segments { display: flex; gap: 5px; }
+    .seg { height: 6px; flex: 1; border-radius: 999px; background: rgba(255, 255, 255, 0.16); cursor: pointer; }
+    body.light-mode .seg { background: rgba(8, 47, 56, 0.16); }
+    .seg.done { background: var(--cyan); }
+
+    @media (max-width: 960px) {
+      .intro-grid, .sim-layout, .tri-layout, .live-wrapper, .hw-grid { grid-template-columns: 1fr; }
+      .terms-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards-6 { grid-template-columns: repeat(2, 1fr); }
+      .drop-slots { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 12px; }
+      .home-badge { display: none; }
+      .lesson-title { max-width: 150px; }
+      .stage { padding: 8px 10px; }
+      .blueprint-frame { padding: 18px 16px; border-radius: 18px; max-height: 100%; }
+      .crosshair { display: none; }
+      .editor-split { grid-template-columns: 1fr; }
+      .terms-grid, .cards-6 { grid-template-columns: 1fr; }
+      .drop-slots { grid-template-columns: 1fr 1fr; }
+      .match-arena { grid-template-columns: 1fr; }
+      .match-arena > div:nth-child(2) { transform: rotate(90deg); margin: 2px 0; }
+      .tf-row { flex-direction: column; align-items: flex-start; }
+      .tf-btns { width: 100%; }
+      .tf-btns button { flex: 1; }
+      .bottombar { padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="top-left">
+      <button class="circle-btn" onclick="goSlide(0)" title="Boshiga qaytish">←</button>
+      <div class="title-wrap">
+        <div class="eyebrow">FRONTEND KIDS · 1-OY · 12-DARS</div>
+        <div class="lesson-title">Display va position — Uyda o‘qish</div>
+      </div>
+    </div>
+
+    <div class="home-badge">🏠 MUSTAQIL TAYYORGARLIK</div>
+
+    <div class="top-right">
+      <button class="circle-btn" onclick="toggleSound()" id="soundBtn" title="Ovoz">🔇</button>
+      <div class="slide-counter"><span id="curNum">01</span>/<span id="totNum">09</span></div>
+      <button class="circle-btn" onclick="toggleTheme()" title="Tungi / Kunduzgi rejim">☾</button>
+      <button class="circle-btn" onclick="toggleFullscreen()" title="To'liq ekran">⛶</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="blueprint-frame" id="scrollFrame">
+      <span class="crosshair ch-tl">+</span>
+      <span class="crosshair ch-tr">+</span>
+      <span class="crosshair ch-bl">+</span>
+      <span class="crosshair ch-br">+</span>
+
+      <!-- SLIDE 1: INTRO FOR HOME STUDY -->
+      <section class="slide active" data-section="Uyda o‘qish rejasi">
+        <div class="intro-grid">
+          <div>
+            <span class="badge-cyan">12-dars · Uyga material</span>
+            <div class="tag-label" style="margin-top:12px;">&lt;mustaqil-ish&gt;</div>
+            <h1 class="hero-h1">Display va position — uyda mustahkamlaymiz!</h1>
+            <p class="slide-sub" style="margin-top:8px;">Keyingi darsga tayyor bo‘lish uchun ushbu 9 ta slaydni ketma-ket ko‘rib chiqing va oxiridagi uyga vazifani bajaring.</p>
+            <div style="margin-top:18px;">
+              <button class="action-btn" onclick="nextSlide()">🚀 Boshlash (2-slaydga o‘tish)</button>
+            </div>
+          </div>
+
+          <div class="plan-card">
+            <div style="font-weight:800; font-size:16px; margin-bottom:10px; color:var(--cyan);">📋 Uyda nimalar qilasiz?</div>
+            <ul class="rules-cols">
+              <li><b>2–3-slayd:</b> 3D sahna orqali <code>fixed</code> menyu va Sinf xonasi misolini takrorlaysiz</li>
+              <li><b>4-slayd:</b> 8 ta yangi terminni hayotiy misoli bilan yodlaysiz</li>
+              <li><b>5–6-slayd:</b> Oddiy HTML va CSS ulangan natija farqini ko‘rasiz</li>
+              <li><b>7-slayd:</b> 3 ta o‘yinni xatosiz yechasiz</li>
+              <li><b>8-slayd:</b> 6 ta nazorat savolini tekshirasiz</li>
+              <li><b>9-slayd:</b> Yo‘nalish va namunaga qarab uyga vazifani bajarasiz</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: 3D SCENE (WORKING SCROLL!) -->
+      <section class="slide" data-section="3D Sahna: Header va Stiker">
+        <div class="teams-header">
+          <div>
+            <div class="tag-label">&lt;3D-sahna · fixed-va-absolute&gt;</div>
+            <h1 class="slide-title">Sayt tepa qismi (Header) nega joyida qoladi? <span class="ru-hint">(фиксированное меню)</span></h1>
+          </div>
+          <button class="action-btn" id="scrollDemoBtn" onclick="scrollDemoPhone()">⬇️ Pastga aylantirish</button>
+        </div>
+
+        <div class="cinema-box">
+          <div class="phone-3d">
+            <div class="phone-header">
+              <span>PDP Junior</span>
+              <span>Menyu · Profil</span>
+            </div>
+            <div class="phone-feed" id="homePhoneFeed">
+              <div class="feed-card">
+                <span class="feed-badge">NEW</span>
+                1. Frontend Kids loyihasi
+              </div>
+              <div class="feed-card">2. display: inline-block ustunlar</div>
+              <div class="feed-card">3. position: relative + absolute</div>
+              <div class="feed-card">4. position: fixed tepa menyu</div>
+              <div class="feed-card">5. z-index qatlamlar</div>
+              <div class="feed-card">6. Birinchi portfolio sahifa</div>
+              <div class="feed-card">7. Sahifa pastki qismi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtitle-bar">
+          <div class="subtitle-text">💡 Pastdagi kartochkalar scroll bo‘lganda ham tepa ko‘k <b>Header (fixed)</b> joyida qotib turadi!</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 3D CLASSROOM POSITION STEPS -->
+      <section class="slide" data-section="Sinf xonasi (Position)">
+        <div class="teams-header">
+          <div>
+            <div class="tag-label">&lt;3d-sinf-xonasi · position&gt;</div>
+            <h1 class="slide-title">Sinf xonasidagi joylashuv (Position turlari)</h1>
+            <p class="slide-sub">Har bir qatorni bosing va sinf xonasida nima o‘zgarishini ko‘ring:</p>
+          </div>
+          <button class="action-btn" onclick="autoPlaySim()">▶ Avto-ko‘rish</button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-viewport">
+            <div class="chrome-bar">
+              <span>🏫</span>
+              <div class="chrome-url" id="simUrlBar">position: static;</div>
+              <span class="badge-cyan" id="simStepCount">1 / 5</span>
+            </div>
+            <div class="sim-stage-box">
+              <div class="mini-room">
+                <div class="mini-fixed" id="miniFixed">📹 FIXED KAMERA</div>
+                <div class="mini-board">
+                  DOSKA (relative)
+                  <div class="mini-sticker" id="miniSticker">⭐ STIKER (absolute)</div>
+                </div>
+                <div class="mini-zstack" id="miniZStack">
+                  <div class="mini-zbook" style="background:lightblue; color:black; top:0; left:0; z-index:1;">z-index: 1</div>
+                  <div class="mini-zbook" style="background:gold; color:black; top:10px; left:22px; z-index:3;">z-index: 3</div>
+                </div>
+                <div class="mini-desks" id="miniDesks">
+                  <div class="mini-kid">🧑 Ali</div>
+                  <div class="mini-kid" id="miniKidRel">😎 Vali</div>
+                  <div class="mini-kid">🧑 Sami</div>
+                </div>
+              </div>
+              <div id="simCaption" style="font-size:12.5px; color:var(--text-muted); margin-top:10px;">
+                Hamma o‘quvchi o‘z partasida tartib bilan o‘tiradi.
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-steps-list">
+            <button class="sim-step-btn active" onclick="setSimStep(0)">
+              <span class="step-chip">1. static</span>
+              <div><div style="font-weight:800; font-size:14px;">Partada o‘tirgan o‘quvchi <span class="ru-hint">(обычный поток)</span></div><div style="font-size:12px; color:var(--text-muted);">Hamma element tartib bilan turadi, top/left ishlamaydi</div></div>
+            </button>
+            <button class="sim-step-btn" onclick="setSimStep(1)">
+              <span class="step-chip">2. relative</span>
+              <div><div style="font-weight:800; font-size:14px;">Biroz surilgan Vali <span class="ru-hint">(относительно себя)</span></div><div style="font-size:12px; color:var(--text-muted);">O‘z joyidan suriladi, lekin eski joyi bo‘sh qoladi</div></div>
+            </button>
+            <button class="sim-step-btn" onclick="setSimStep(2)">
+              <span class="step-chip">3. absolute</span>
+              <div><div style="font-weight:800; font-size:14px;">Doskadagi stiker <span class="ru-hint">(стикер)</span></div><div style="font-size:12px; color:var(--text-muted);">relative otaga nisbatan burchakka yopishadi</div></div>
+            </button>
+            <button class="sim-step-btn" onclick="setSimStep(3)">
+              <span class="step-chip">4. fixed</span>
+              <div><div style="font-weight:800; font-size:14px;">Shiftdagi kamera <span class="ru-hint">(фиксированный)</span></div><div style="font-size:12px; color:var(--text-muted);">Sahifa aylansa ham ekranda bir joyda qoladi</div></div>
+            </button>
+            <button class="sim-step-btn" onclick="setSimStep(4)">
+              <span class="step-chip">5. z-index</span>
+              <div><div style="font-weight:800; font-size:14px;">Ustma-ust daftarlar <span class="ru-hint">(слои)</span></div><div style="font-size:12px; color:var(--text-muted);">Raqami kattasi eng oldinda ko‘rinadi</div></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 8 NEW TERMS -->
+      <section class="slide" data-section="Yangi terminlar">
+        <div>
+          <div class="tag-label">&lt;lugat&gt;</div>
+          <h1 class="slide-title">Yodlash kerak bo‘lgan 8 ta so‘z</h1>
+          <p class="slide-sub">Har bir tushunchani hayotiy misoli bilan eslab qoling:</p>
+        </div>
+
+        <div class="terms-grid">
+          <div class="term-card"><div><div class="term-name">display: block</div><div class="ru-hint">(блочный)</div><div class="term-desc">Butun qatorni egallaydi, width va height ishlaydi.</div></div><div class="term-life">💡 Yo‘ldagi katta avtobus.</div></div>
+          <div class="term-card"><div><div class="term-name">display: inline</div><div class="ru-hint">(строчный)</div><div class="term-desc">Matn kabi yonma-yon turadi, lekin width/height ishlamaydi.</div></div><div class="term-life">💡 Qatordagi oddiy so‘zlar.</div></div>
+          <div class="term-card"><div><div class="term-name">inline-block</div><div class="ru-hint">(строчно-блочный)</div><div class="term-desc">Ham yonma-yon turadi, ham width va height oladi.</div></div><div class="term-life">💡 Yonma-yon turgan 2 ustun.</div></div>
+          <div class="term-card"><div><div class="term-name">display: none</div><div class="ru-hint">(скрыть)</div><div class="term-desc">Elementni sahifadan butunlay yashirib yuboradi.</div></div><div class="term-life">💡 Ko‘rinmas plash.</div></div>
+          <div class="term-card"><div><div class="term-name">relative</div><div class="ru-hint">(относительный)</div><div class="term-desc">O‘z joyidan suriladi va ichidagi absolute uchun ota bo‘ladi.</div></div><div class="term-life">💡 Stiker yopishadigan doska.</div></div>
+          <div class="term-card"><div><div class="term-name">absolute</div><div class="ru-hint">(абсолютный)</div><div class="term-desc">relative otaga nisbatan burchakka joylashadi.</div></div><div class="term-life">💡 Doska burchagidagi stiker.</div></div>
+          <div class="term-card"><div><div class="term-name">fixed</div><div class="ru-hint">(фиксированный)</div><div class="term-desc">Ekranning bir joyiga qotadi, scroll bo‘lganda tushmaydi.</div></div><div class="term-life">💡 Tepadagi qotgan menyu.</div></div>
+          <div class="term-card"><div><div class="term-name">z-index</div><div class="ru-hint">(слой)</div><div class="term-desc">Ustma-ust tushgan elementlardan qaysi biri ustda turishini belgilaydi.</div></div><div class="term-life">💡 Ustma-ust daftarlar.</div></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: DISPLAY INTERACTIVE LAB -->
+      <section class="slide" data-section="Display sinovi">
+        <div>
+          <div class="tag-label">&lt;display-laboratoriya&gt;</div>
+          <h1 class="slide-title">block, inline, inline-block va none farqi</h1>
+          <p class="slide-sub">Tugmalarni bosib, 3 ta quti qanday joylashishini ko‘ring:</p>
+        </div>
+
+        <div class="tri-layout">
+          <div class="tri-stage">
+            <div class="layer-btns">
+              <button class="layer-btn active" onclick="setDispLab('block', this)">1. block</button>
+              <button class="layer-btn" onclick="setDispLab('inline', this)">2. inline</button>
+              <button class="layer-btn" onclick="setDispLab('ib', this)">3. inline-block</button>
+              <button class="layer-btn" onclick="setDispLab('none', this)">4. none</button>
+            </div>
+            <div id="dispLabPreview" style="margin:auto 0;"></div>
+            <div id="dispLabNote" style="font-size:13px; font-weight:700; color:#0f172a; text-align:center;">
+              ✅ <b>block:</b> Har biri yangi qatordan tushadi, width va height ishlaydi.
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div class="plan-card" style="flex:1;">
+              <ul class="rules-cols" style="gap:12px;">
+                <li><b>block:</b> <code>div</code>, <code>p</code>, <code>h1</code> — butun qatorni oladi</li>
+                <li><b>inline:</b> <code>span</code>, <code>a</code> — yonma-yon, o‘lchamsiz</li>
+                <li><b>inline-block:</b> yonma-yon + <code>width</code> / <code>height</code> ishlaydi</li>
+                <li><b>none:</b> elementni butunlay o‘chirib turadi</li>
+              </ul>
+            </div>
+            <div class="tip-box">💡 Ikki ustunli maket yasash uchun <code>display: inline-block;</code> ishlatamiz.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: LIVE CODE PLAYGROUND (1: HTML PLAIN -> 2: CSS STYLED) -->
+      <section class="slide" data-section="Jonli kod">
+        <div class="teams-header">
+          <div>
+            <div class="tag-label">&lt;jonli-sinov&gt;</div>
+            <h1 class="slide-title">1. Oddiy HTML va 2. CSS ulangan ko‘rinish</h1>
+            <p class="slide-sub">Tablarni bosing: <b>index.html</b> da oddiy bezaksiz kod, <b>style.css</b> da esa tayyor bezatilgan natija!</p>
+          </div>
+          <button class="ghost-btn" onclick="resetTagDemo()">↻ Qaytarish</button>
+        </div>
+
+        <div class="live-wrapper">
+          <div class="editor-split">
+            <div class="code-pane">
+              <div class="pane-header">
+                <div style="display:flex; gap:6px;">
+                  <button class="ftab active" id="pgTabHtml" onclick="switchPgTab('html')">1. index.html (oddiy)</button>
+                  <button class="ftab" id="pgTabCss" onclick="switchPgTab('css')">2. style.css (bezak)</button>
+                </div>
+              </div>
+              <textarea class="code-textarea" id="pgHtmlIn" oninput="renderLive()"></textarea>
+              <textarea class="code-textarea" id="pgCssIn" oninput="renderLive()" style="display:none;"></textarea>
+            </div>
+            <div class="browser-pane">
+              <div class="browser-top">
+                <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+                <div class="b-addr" id="pgAddrLabel">index.html (oddiy HTML ko‘rinish)</div>
+              </div>
+              <iframe id="pgOutFrame" style="width:100%; flex:1; border:none;"></iframe>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div class="plan-card" style="flex:1;">
+              <ul class="rules-cols" style="gap:10px; font-size:13.5px;">
+                <li><b>1-tab (index.html):</b> Faqat teglar yozilgan — rang va joylashuv yo‘q</li>
+                <li><b>2-tab (style.css):</b> CSS ulangan — <code>fixed</code> menyu, 2 ustun va stiker ishlaydi</li>
+                <li>Ikkala tabda ham kodlarni o‘zingiz o‘zgartirib sinab ko‘rishingiz mumkin</li>
+              </ul>
+            </div>
+            <div class="tip-box">💡 Ranglar uchun oddiy nomlardan (<code>blue</code>, <code>gold</code>, <code>lightblue</code>) foydalaning.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 3 INTERACTIVE GAMES -->
+      <section class="slide" data-section="O‘yinlar">
+        <div class="teams-header">
+          <div>
+            <div class="tag-label">&lt;oyinlar&gt;</div>
+            <h1 class="slide-title">Uchala o‘yinni uyda xatosiz yeching!</h1>
+          </div>
+          <div class="game-tabs">
+            <button class="action-btn" id="tabBtn0" onclick="switchGame(0)">1. Xususiyatlar</button>
+            <button class="ghost-btn" id="tabBtn1" onclick="switchGame(1)">2. Juftini top</button>
+            <button class="ghost-btn" id="tabBtn2" onclick="switchGame(2)">3. To‘g‘ri / Noto‘g‘ri</button>
+          </div>
+        </div>
+
+        <div class="game-panel active" id="gamePanel0">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+            <span class="slide-sub">So‘zni bosing va mos katakchani tanlang:</span>
+            <button class="ghost-btn" onclick="initDragGame()">↻ Qaytadan</button>
+          </div>
+          <div class="chips-bank" id="chipsBank"></div>
+          <div class="drop-slots" id="dropSlots"></div>
+        </div>
+
+        <div class="game-panel" id="gamePanel1">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+            <span class="slide-sub">Chapdan qiymatni, o‘ngdan ma’nosini bosing:</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="badge-cyan" id="matchCounter">0/6</span>
+              <button class="ghost-btn" onclick="initMatchGame()">↻ Qaytadan</button>
+            </div>
+          </div>
+          <div class="match-arena">
+            <div class="match-col" id="matchLeft"></div>
+            <div style="text-align:center; font-size:20px; color:var(--cyan);">⇄</div>
+            <div class="match-col" id="matchRight"></div>
+          </div>
+        </div>
+
+        <div class="game-panel" id="gamePanel2">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+            <span class="slide-sub">Gap to‘g‘ri yoki noto‘g‘ri ekanini tanlang:</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="badge-cyan" id="tfCounter">0/5</span>
+              <button class="ghost-btn" onclick="initTFGame()">↻ Qaytadan</button>
+            </div>
+          </div>
+          <div class="tf-list" id="tfList"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 6 REVIEW QUESTIONS -->
+      <section class="slide" data-section="Nazorat savollari">
+        <div class="teams-header">
+          <div>
+            <div class="tag-label">&lt;ozingizni-tekshiring&gt;</div>
+            <h1 class="slide-title">Javobini bilasizmi?</h1>
+            <p class="slide-sub">Keyingi dars boshida shu savollar bo‘ladi. Avval o‘ylang, keyin kartani bosing:</p>
+          </div>
+          <button class="ghost-btn" onclick="toggleAllReview(this)">Hammasini ochish</button>
+        </div>
+
+        <div class="cards-6" id="reviewGrid">
+          <div class="flip-card" onclick="toggleCard(this)"><div class="card-num">01</div><div class="card-q">block va inline farqi nima?</div><div class="card-ans" data-ans="block butun qatorni oladi va width/height ishlaydi; inline yonma-yon turadi, lekin width/height ishlamaydi.">👁 Javobni ko‘rish</div></div>
+          <div class="flip-card" onclick="toggleCard(this)"><div class="card-num">02</div><div class="card-q">Elementni sahifadan butunlay qanday yashiramiz?</div><div class="card-ans" data-ans="display: none; yozamiz.">👁 Javobni ko‘rish</div></div>
+          <div class="flip-card" onclick="toggleCard(this)"><div class="card-num">03</div><div class="card-q">absolute element nimaga nisbatan joylashadi?</div><div class="card-ans" data-ans="position: relative; berilgan eng yaqin ota elementga nisbatan.">👁 Javobni ko‘rish</div></div>
+          <div class="flip-card" onclick="toggleCard(this)"><div class="card-num">04</div><div class="card-q">Menyuni ekranga qanday yopishtiramiz?</div><div class="card-ans" data-ans="position: fixed; top: 0px; width: 100%; yozamiz.">👁 Javobni ko‘rish</div></div>
+          <div class="flip-card" onclick="toggleCard(this)"><div class="card-num">05</div><div class="card-q">fixed menyu ostida matn qolib ketmasligi uchun nima qilamiz?</div><div class="card-ans" data-ans="main qismiga padding-top (masalan: 60px) beramiz.">👁 Javobni ko‘rish</div></div>
+          <div class="flip-card" onclick="toggleCard(this)"><div class="card-num">06</div><div class="card-q">Qaysi element ustda turishini nima belgilaydi?</div><div class="card-ans" data-ans="z-index raqami — qaysi biriniki katta bo‘lsa, o‘sha oldinda turadi.">👁 Javobni ko‘rish</div></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: HOMEWORK (DIRECTIONS & RESULT PREVIEW ONLY) -->
+      <section class="slide" data-section="Uyga vazifa">
+        <div class="teams-header">
+          <div>
+            <div class="tag-label">&lt;uyga-vazifa&gt;</div>
+            <h1 class="slide-title">Uyga vazifa: Portfolioga fixed menyu va ikki ustun</h1>
+            <p class="slide-sub">Muddat: keyingi darsgacha. Tayyor bo‘lgach skrinshotni guruhga yuboring!</p>
+          </div>
+          <button class="ghost-btn" onclick="goSlide(0)">↻ Boshidan takrorlash</button>
+        </div>
+
+        <div class="hw-grid">
+          <div class="hw-col">
+            <div>
+              <div style="font-size:11px; font-weight:800; letter-spacing:1px; color:var(--cyan); margin-bottom:10px;">🧭 BAJARISH YO‘NALISHI:</div>
+              <div class="task-steps">
+                <div class="task-step-row"><span class="num-sq">1</span><span>Portfoliongiz tepasiga <code>nav</code> menyu qo‘shing va uni ekran tepasiga <code>fixed</code> qilib qotiring.</span></div>
+                <div class="task-step-row"><span class="num-sq">2</span><span>Asosiy kontent (<code>main</code>) menyu ostida qolib ketmasligi uchun tepadan ichki masofa (<code>padding-top</code>) bering.</span></div>
+                <div class="task-step-row"><span class="num-sq">3</span><span>Sahifa o‘rtasida 2 ta ustun yarating va ularni <code>inline-block</code> yordamida yonma-yon joylashtiring.</span></div>
+                <div class="task-step-row"><span class="num-sq">4</span><span>Chap ustundagi karta burchagiga <code>relative</code> va <code>absolute</code> orqali <b>“Yangi”</b> stikerini yopishtiring.</span></div>
+              </div>
+            </div>
+
+            <div class="tip-box">
+              💡 <b>Eslatma:</b> Kodni o‘zingiz mustaqil yozing! Ranglar uchun oddiy nomlardan (<code>blue</code>, <code>gold</code>, <code>lightblue</code>) foydalaning.
+            </div>
+          </div>
+
+          <div class="hw-col" style="padding:14px;">
+            <div style="font-size:11px; font-weight:800; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px; text-align:center;">SHUNDAY KO’RINISHI KERAK (NATIJA)</div>
+            <div class="browser-pane" style="flex:1; padding:0; border:1.5px solid #cbd5e1;">
+              <div class="browser-top" style="margin:0; padding:8px 12px; background:#e2e8f0;">
+                <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+                <div class="b-addr">portfolio.html</div>
+              </div>
+              <div style="background:blue; color:white; padding:9px 14px; font-weight:800; font-size:12px;">
+                Bosh sahifa &nbsp;&nbsp; Loyihalar &nbsp;&nbsp; Aloqa (fixed)
+              </div>
+              <div style="padding:14px; display:flex; gap:10px; flex:1; align-items:flex-start;">
+                <div style="flex:1.15; position:relative; border:1.5px solid black; border-radius:10px; padding:12px;">
+                  <span style="position:absolute; top:-8px; right:8px; background:gold; color:black; padding:2px 8px; border-radius:6px; font-size:10px; font-weight:900; border:1px solid black;">Yangi</span>
+                  <b style="font-size:14px;">Loyihalarim</b>
+                  <p style="font-size:12px; color:#475569; margin-top:4px;">Display va Position bilan qurilgan sahifa.</p>
+                </div>
+                <div style="flex:0.85; background:lightblue; color:black; padding:12px; border-radius:10px; font-size:12px;">
+                  <b>Maslahat</b>
+                  <p style="margin-top:4px;">Har kuni 20 daqiqa kod yozing!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="bottombar">
+    <div class="nav-left">
+      <button class="circle-btn" onclick="prevSlide()">‹</button>
+      <div class="progress-wrap">
+        <div class="section-name" id="bottomSectionName">Uyda o‘qish rejasi</div>
+        <div class="segments" id="segmentsBar"></div>
+      </div>
+    </div>
+    <button class="action-btn" onclick="nextSlide()">Keyingi ›</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+    let soundOn = false;
+
+    function beep(freq = 520, dur = 0.08) {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) beep(660, 0.1);
+    }
+
+    function buildSegments() {
+      const bar = document.getElementById('segmentsBar');
+      document.getElementById('totNum').textContent = String(slides.length).padStart(2, '0');
+      bar.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const seg = document.createElement('div');
+        seg.className = 'seg' + (idx === 0 ? ' done' : '');
+        seg.onclick = () => goSlide(idx);
+        bar.appendChild(seg);
+      });
+    }
+
+    function goSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      document.getElementById('scrollFrame').scrollTop = 0;
+      document.getElementById('curNum').textContent = String(currentSlide + 1).padStart(2, '0');
+      document.getElementById('bottomSectionName').textContent = slides[currentSlide].dataset.section;
+      document.querySelectorAll('.seg').forEach((seg, i) => seg.classList.toggle('done', i <= currentSlide));
+      beep(480, 0.05);
+    }
+
+    function nextSlide() { goSlide(currentSlide + 1); }
+    function prevSlide() { goSlide(currentSlide - 1); }
+    function toggleTheme() { document.body.classList.toggle('light-mode'); }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // TOUCH SWIPE SUPPORT
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 65) {
+        if (diff < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // SLIDE 2: WORKING PHONE SCROLL
+    let phoneScrolled = false;
+    function scrollDemoPhone() {
+      const feed = document.getElementById('homePhoneFeed');
+      const btn = document.getElementById('scrollDemoBtn');
+      phoneScrolled = !phoneScrolled;
+      feed.scrollTo({ top: phoneScrolled ? 240 : 0, behavior: 'smooth' });
+      btn.textContent = phoneScrolled ? '⬆️ Tepaga qaytarish' : '⬇️ Pastga aylantirish';
+    }
+
+    // SLIDE 3: 3D CLASSROOM POSITION STEPS
+    const simStates = [
+      {
+        url: 'position: static;',
+        cap: 'Hamma o‘quvchi o‘z partasida tartib bilan o‘tiradi. top va left ishlamaydi.'
+      },
+      {
+        url: 'position: relative; top: -14px; left: 14px;',
+        cap: 'Vali o‘z joyidan biroz surildi, lekin partadagi eski joyi bo‘sh qoldi.'
+      },
+      {
+        url: 'position: absolute; top: -9px; right: -10px;',
+        cap: 'Stiker Doskaning (relative ota) burchagiga yopishdi!'
+      },
+      {
+        url: 'position: fixed; top: 8px; left: 10px;',
+        cap: 'Shiftdagi kamera — sahifa aylansa ham ekranda bir joyda qoladi.'
+      },
+      {
+        url: 'z-index: 3;',
+        cap: 'Raqami katta daftar (z-index: 3) ustda ko‘rinadi!'
+      }
+    ];
+    function setSimStep(idx) {
+      document.querySelectorAll('.sim-step-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.getElementById('simUrlBar').textContent = simStates[idx].url;
+      document.getElementById('simStepCount').textContent = `${idx + 1} / 5`;
+      document.getElementById('simCaption').textContent = simStates[idx].cap;
+
+      document.getElementById('miniKidRel').classList.toggle('shifted', idx === 1);
+      document.getElementById('miniSticker').style.display = (idx === 2) ? 'block' : 'none';
+      document.getElementById('miniFixed').style.display = (idx === 3) ? 'block' : 'none';
+      document.getElementById('miniZStack').style.display = (idx === 4) ? 'block' : 'none';
+      document.getElementById('miniDesks').style.display = (idx === 4) ? 'none' : 'flex';
+    }
+    function autoPlaySim() {
+      let i = 0; setSimStep(0);
+      const iv = setInterval(() => { i++; if (i < 5) setSimStep(i); else clearInterval(iv); }, 1300);
+    }
+
+    // SLIDE 5: DISPLAY LAB
+    function setDispLab(mode, btn) {
+      if (btn) {
+        document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const prev = document.getElementById('dispLabPreview');
+      const note = document.getElementById('dispLabNote');
+      if (mode === 'block') {
+        prev.innerHTML = `<div class="disp-box" style="display:block; width:190px; margin-bottom:6px;">1-quti (block)</div><div class="disp-box" style="display:block; width:190px;">2-quti (block)</div>`;
+        note.innerHTML = `✅ <b>block:</b> Har biri yangi qatordan tushadi, width va height ishlaydi.`;
+      } else if (mode === 'inline') {
+        prev.innerHTML = `<span class="disp-box" style="display:inline; background:gold; margin-right:6px;">1-quti</span><span class="disp-box" style="display:inline; background:gold;">2-quti</span>`;
+        note.innerHTML = `⚠️ <b>inline:</b> Yonma-yon turdi, lekin width va height <b>ISHLAMAYDI!</b>`;
+      } else if (mode === 'ib') {
+        prev.innerHTML = `<div class="disp-box" style="display:inline-block; width:135px; height:52px; background:lightgreen; margin-right:8px;">1-ustun</div><div class="disp-box" style="display:inline-block; width:135px; height:52px; background:lightgreen;">2-ustun</div>`;
+        note.innerHTML = `🔥 <b>inline-block:</b> Ham yonma-yon turadi, ham width va height ISHLAYDI!`;
+      } else {
+        prev.innerHTML = `<div class="disp-box" style="display:inline-block; width:135px; margin-right:8px;">1-ustun</div><div class="disp-box" style="display:none;">2-ustun</div><div class="disp-box" style="display:inline-block; width:135px; background:gold;">3-ustun</div>`;
+        note.innerHTML = `👻 <b>display: none:</b> 2-ustun butunlay yashirildi, 3-ustun uning o‘rniga o‘tdi!`;
+      }
+    }
+
+    // SLIDE 6: LIVE CODE PLAYGROUND (1: PLAIN HTML -> 2: STYLED CSS)
+    let pgMode = 'html';
+    function switchPgTab(tab) {
+      pgMode = tab;
+      document.getElementById('pgTabHtml').classList.toggle('active', tab === 'html');
+      document.getElementById('pgTabCss').classList.toggle('active', tab === 'css');
+      document.getElementById('pgHtmlIn').style.display = tab === 'html' ? 'block' : 'none';
+      document.getElementById('pgCssIn').style.display = tab === 'css' ? 'block' : 'none';
+      document.getElementById('pgAddrLabel').textContent = tab === 'html'
+        ? 'index.html (oddiy HTML ko‘rinish)'
+        : 'portfolio.html (style.css ulangan ko‘rinish)';
+      renderLive();
+    }
+    function renderLive() {
+      const h = document.getElementById('pgHtmlIn').value;
+      const c = pgMode === 'css' ? document.getElementById('pgCssIn').value : '';
+      document.getElementById('pgOutFrame').srcdoc = `<style>body{font-family:sans-serif;margin:10px;}${c}<\/style>${h}`;
+    }
+    function resetTagDemo() {
+      document.getElementById('pgHtmlIn').value = `<nav>Menyu (fixed)<\/nav>\n<main>\n  <div class="karta ustun">\n    1-ustun\n    <span class="belgi">Yangi!<\/span>\n  <\/div>\n  <div class="ustun">2-ustun<\/div>\n<\/main>`;
+      document.getElementById('pgCssIn').value = `nav {\n  position: fixed;\n  top: 0px;\n  left: 0px;\n  width: 100%;\n  background-color: blue;\n  color: white;\n  padding: 10px;\n}\n\nmain {\n  padding-top: 52px;\n}\n\n.ustun {\n  display: inline-block;\n  width: 44%;\n  background-color: lightblue;\n  padding: 14px;\n}\n\n.karta {\n  position: relative;\n}\n\n.belgi {\n  position: absolute;\n  top: -8px;\n  right: 6px;\n  background-color: gold;\n  padding: 2px 8px;\n}`;
+      switchPgTab('html');
+    }
+
+    // GAMES HUB
+    function switchGame(idx) {
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('gamePanel' + i).classList.toggle('active', i === idx);
+        document.getElementById('tabBtn' + i).className = i === idx ? 'action-btn' : 'ghost-btn';
+      }
+    }
+
+    const dragItems = [
+      { id: 'block', label: 'block', desc: 'Butun qatorni egallaydi' },
+      { id: 'ib', label: 'inline-block', desc: 'Yonma-yon + width/height' },
+      { id: 'none', label: 'display: none', desc: 'Elementni butunlay yashiradi' },
+      { id: 'abs', label: 'absolute', desc: 'relative otaga yopishadi' },
+      { id: 'fix', label: 'fixed', desc: 'Ekranga qotib turadi' }
+    ];
+    let selectedChip = null;
+    function initDragGame() {
+      selectedChip = null;
+      const bank = document.getElementById('chipsBank');
+      const slots = document.getElementById('dropSlots');
+      const shuffled = [...dragItems].sort(() => Math.random() - 0.5);
+      bank.innerHTML = shuffled.map(item => `<div class="drag-chip" id="chip-${item.id}" onclick="selectChip('${item.id}')">${item.label}</div>`).join('');
+      slots.innerHTML = dragItems.map(item => `<div class="drop-slot" id="slot-${item.id}" onclick="handleDrop('${item.id}')"><div style="font-weight:700; font-size:13px; margin:auto 0;">${item.desc}</div><div class="slot-hint" style="font-size:11px; color:var(--text-muted);">Shu yerni bosing</div></div>`).join('');
+    }
+    function selectChip(id) {
+      document.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('selected'));
+      selectedChip = id;
+      document.getElementById('chip-' + id).classList.add('selected');
+    }
+    function handleDrop(targetId) {
+      if (!selectedChip) return;
+      if (selectedChip === targetId) {
+        const slot = document.getElementById('slot-' + targetId);
+        slot.classList.add('matched');
+        const label = dragItems.find(x => x.id === targetId).label;
+        slot.querySelector('.slot-hint').innerHTML = `<span class="badge-cyan">${label} ✅</span>`;
+        document.getElementById('chip-' + targetId).classList.add('used');
+        selectedChip = null; beep(760, 0.1);
+      } else beep(240, 0.12);
+    }
+
+    const matchPairs = [
+      { id: 'b', left: 'block', right: 'Yangi qatordan tushadi' },
+      { id: 'i', left: 'inline', right: 'width va height ishlamaydi' },
+      { id: 'ib', left: 'inline-block', right: 'Yonma-yon + o‘lcham oladi' },
+      { id: 'r', left: 'relative', right: 'O‘z joyidan suriladi' },
+      { id: 'a', left: 'absolute', right: 'Karta burchagidagi stiker' },
+      { id: 'z', left: 'z-index', right: 'Qaysi element ustda turishi' }
+    ];
+    let selLeft = null, matchCount = 0;
+    function initMatchGame() {
+      selLeft = null; matchCount = 0;
+      document.getElementById('matchCounter').textContent = '0/6';
+      const rShuffled = [...matchPairs].sort(() => Math.random() - 0.5);
+      document.getElementById('matchLeft').innerHTML = matchPairs.map(m => `<button class="match-btn mono" id="ml-${m.id}" onclick="pickLeft('${m.id}')">${m.left}</button>`).join('');
+      document.getElementById('matchRight').innerHTML = rShuffled.map(m => `<button class="match-btn" id="mr-${m.id}" onclick="pickRight('${m.id}')">${m.right}</button>`).join('');
+    }
+    function pickLeft(id) { document.querySelectorAll('#matchLeft .match-btn').forEach(b => b.classList.remove('active')); selLeft = id; document.getElementById('ml-' + id).classList.add('active'); }
+    function pickRight(id) {
+      if (!selLeft) return;
+      if (selLeft === id) {
+        document.getElementById('ml-' + id).classList.add('done'); document.getElementById('mr-' + id).classList.add('done');
+        selLeft = null; matchCount++; document.getElementById('matchCounter').textContent = `${matchCount}/6`; beep(780, 0.09);
+      } else beep(240, 0.12);
+    }
+
+    const tfData = [
+      { text: 'span (inline) elementiga width bersak darhol ishlaydi.', ans: false },
+      { text: 'display: inline-block; elementlarni yonma-yon qo‘yadi va width oladi.', ans: true },
+      { text: 'Otada position: relative; bo‘lmasa, absolute stiker kartadan chiqib ketadi.', ans: true },
+      { text: 'position: fixed; sahifa pastga aylansa ham menyuni joyida ushlab turadi.', ans: true },
+      { text: 'z-index raqami kichikroq element eng tepada turadi.', ans: false }
+    ];
+    let tfDone = 0;
+    function initTFGame() {
+      tfDone = 0; document.getElementById('tfCounter').textContent = '0/5';
+      document.getElementById('tfList').innerHTML = tfData.map((item, i) => `
+        <div class="tf-row" id="tf-${i}">
+          <div><b>0${i+1}. ${item.text}</b></div>
+          <div class="tf-btns">
+            <button class="ghost-btn" onclick="answerTF(${i}, true)">To’g’ri</button>
+            <button class="ghost-btn" onclick="answerTF(${i}, false)">Noto’g’ri</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function answerTF(idx, choice) {
+      const row = document.getElementById('tf-' + idx);
+      if (row.dataset.answered) return;
+      row.dataset.answered = '1'; tfDone++; document.getElementById('tfCounter').textContent = `${tfDone}/5`;
+      if (choice === tfData[idx].ans) { row.classList.add('ok'); beep(760, 0.09); }
+      else { row.classList.add('bad'); beep(240, 0.12); }
+    }
+
+    // REVIEW CARDS
+    function toggleCard(el) {
+      el.classList.toggle('revealed');
+      const ansEl = el.querySelector('.card-ans');
+      ansEl.innerHTML = el.classList.contains('revealed') ? `✅ ${ansEl.dataset.ans}` : '👁 Javobni ko‘rish';
+    }
+    function toggleAllReview(btn) {
+      const cards = document.querySelectorAll('#reviewGrid .flip-card');
+      const openAll = btn.textContent.includes('ochish');
+      cards.forEach(c => {
+        c.classList.toggle('revealed', openAll);
+        const ansEl = c.querySelector('.card-ans');
+        ansEl.innerHTML = openAll ? `✅ ${ansEl.dataset.ans}` : '👁 Javobni ko‘rish';
+      });
+      btn.textContent = openAll ? 'Hammasini yopish' : 'Hammasini ochish';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildSegments();
+      setSimStep(0);
+      setDispLab('block');
+      resetTagDemo();
+      initDragGame();
+      initMatchGame();
+      initTFGame();
+    });
+  </script>
+</body>
+</html>
